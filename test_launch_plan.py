@@ -10,7 +10,7 @@ class LaunchPlanTest(unittest.TestCase):
         argv = plan(**self.args)
         self.assertEqual(argv[:2], ["docker", "create"])
         for safety in ("--platform=linux/arm64", "--pull=never", "--read-only",
-                       "--cap-drop=ALL", "--restart=no"):
+                       "--cap-drop=ALL", "--restart=no", "--pids-limit=64", "--memory-swap=1536m"):
             self.assertIn(safety, argv)
         mounts = [arg for arg in argv if arg.startswith("--mount=")]
         self.assertEqual(len(mounts), 3)
